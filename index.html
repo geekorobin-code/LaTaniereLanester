@@ -97,12 +97,12 @@ const ENCADRE = {
 
 /* Bandeau rouge en haut de la carte. Mets  texte: ""  pour le retirer. */
 const ANNONCE = {
-  texte:  "Salle climatisée",
+  texte:  "",
   /* Message d'alerte affiché en grand, au-dessus du reste.
      jusqua : dernier jour d'affichage inclus ("" = toujours) */
   alerte: {
-    texte:  "Fermeture exceptionnelle mercredi 2 septembre au soir",
-    jusqua: "2026-09-02"
+    texte:  "",
+    jusqua: ""
   }
 };
 
@@ -115,21 +115,13 @@ const ANNONCE = {
 const PLAT_DU_JOUR = {
   /* Le jour où tu annonces un plat, remplis "plat" et "date".
      Sans date, l'annonce reste visible tous les jours jusqu'à l'heure limite. */
-  date:    "2026-09-02",    // "" pour l'afficher chaque jour jusqu'à l'heure limite
-  plat:    "Blanquette de poisson",
+  date:    "",              // "" pour l'afficher chaque jour jusqu'à l'heure limite
+  plat:    "",
   detail:  "",
   prix:    "",              // facultatif, ex : "15,90"
   jusqua:  14,              // heure de disparition (14 = 14h00)
   jusquaMinute: 0,          // minute de disparition (ex : 30 pour 14h30)
   mention: "Servi ce midi"
-};
-
-/* Petit mot invitant les clients à aimer les plats.
-   section : identifiant de la section où il s'affiche  ·  "" pour le retirer */
-const INVITATION = {
-  section: "entrees",
-  titre:   "Aimez vos plats préférés",
-  texte:   "Touchez le cœur à côté d'un plat qui vous a plu. Cela nous aide à connaître vos favoris."
 };
 
 /* Photos de plats disposées autour d'une section.
@@ -199,6 +191,20 @@ const CARTE = [
       "<b>Supplément accompagnement</b> — 2,50 €"
     ]
   },
+
+  { id: "pizzas", titre: "Pizzas", plats: [
+    { nom: "Margherita",     desc: "Base tomate, mozzarella fior di latte", prix: "10,00", tags: ["végé"] },
+    { nom: "Napolitaine",    desc: "Base tomate, mozzarella fior di latte, anchois, origan, câpres", prix: "12,00" },
+    { nom: "Royal",          desc: "Base tomate, mozzarella fior di latte, jambon rôti aux herbes, œuf, champignons", prix: "14,00" },
+    { nom: "Carbonara",      desc: "Base crème, mozzarella fior di latte, crispy bacon, œuf, parmesan", prix: "14,50" },
+    { nom: "Vésuvio",        desc: "Base tomate, mozzarella fior di latte, spianata piccante (chorizo italien), merguez, poivrons, œuf", prix: "14,50" },
+    { nom: "La Tanière",     desc: "Base tomate, mozzarella fior di latte, tomates cerises, jambon sérail italien, pesto, ricotta, roquette", prix: "15,00", tags: ["suggestion"] },
+    { nom: "Burrata",        desc: "Base tomate, mozzarella fior di latte, coppa, burrata, roquette, pistache, tomates cerises, parmesan", prix: "15,50" },
+    { nom: "Chèvre et miel", desc: "Base crème, mozzarella fior di latte, miel, jambon cru italien, chèvre, roquette", prix: "15,80" },
+    { nom: "5 fromages",     desc: "Base crème, mozzarella fior di latte, gorgonzola, scamorza, parmesan, chèvre", prix: "15,80", tags: ["végé"] },
+    { nom: "Saumon",         desc: "Base crème, mozzarella fior di latte, saumon frais et fumé, oignons, roquette, parmesan", prix: "16,50" },
+    { nom: "Saint-Jacques",  desc: "Base crème, mozzarella fior di latte, crispy bacon, Saint-Jacques, parmesan, persillade", prix: "16,50" }
+  ]},
 
   { id: "burgers", titre: "Burgers", plats: [
     { nom: "Le Classique",     desc: "Cheddar, crispy bacon, bœuf haché, sauce tanière", prix: "16,50" },
@@ -414,6 +420,19 @@ const ALLERGENES = {
   "Raclette, mont d'or, charcuterie":["lait", "sulfites"],
   "Brochette de Saint-Jacques":      ["mollusques", "lait", "sulfites"],
 
+  /* Pizzas — toutes sur pâte à base de blé, avec mozzarella */
+  "Margherita":     ["gluten", "lait"],
+  "Napolitaine":    ["gluten", "lait", "poissons"],
+  "Royal":          ["gluten", "lait", "oeufs"],
+  "Carbonara":      ["gluten", "lait", "oeufs"],
+  "Vésuvio":        ["gluten", "lait", "oeufs", "sulfites"],
+  "La Tanière":     ["gluten", "lait", "fruits-a-coque"],
+  "Burrata":        ["gluten", "lait", "fruits-a-coque"],
+  "Chèvre et miel": ["gluten", "lait"],
+  "5 fromages":     ["gluten", "lait"],
+  "Saumon":         ["gluten", "lait", "poissons"],
+  "Saint-Jacques":  ["gluten", "lait", "mollusques"],
+
   /* Burgers */
   "Le Classique":                    ["gluten", "lait", "oeufs", "moutarde", "sesame"],
   "Le Burger poulet":                ["gluten", "lait", "oeufs", "moutarde", "sesame"],
@@ -475,6 +494,28 @@ const NOMS_ALLERGENES = {
 const LANGUES = {
 
   en: {
+    "Margherita": "Margherita",
+    "Base tomate, mozzarella fior di latte": "Tomato base, fior di latte mozzarella",
+    "Napolitaine": "Napoletana",
+    "Base tomate, mozzarella fior di latte, anchois, origan, câpres": "Tomato base, fior di latte mozzarella, anchovies, oregano, capers",
+    "Royal": "Royal",
+    "Base tomate, mozzarella fior di latte, jambon rôti aux herbes, œuf, champignons": "Tomato base, fior di latte mozzarella, herb-roasted ham, egg, mushrooms",
+    "Carbonara": "Carbonara",
+    "Base crème, mozzarella fior di latte, crispy bacon, œuf, parmesan": "Cream base, fior di latte mozzarella, crispy bacon, egg, parmesan",
+    "Vésuvio": "Vesuvio",
+    "Base tomate, mozzarella fior di latte, spianata piccante (chorizo italien), merguez, poivrons, œuf": "Tomato base, fior di latte mozzarella, spianata piccante (spicy Italian salami), merguez sausage, peppers, egg",
+    "La Tanière": "La Tanière",
+    "Base tomate, mozzarella fior di latte, tomates cerises, jambon sérail italien, pesto, ricotta, roquette": "Tomato base, fior di latte mozzarella, cherry tomatoes, Italian cured ham, pesto, ricotta, rocket",
+    "Burrata": "Burrata",
+    "Base tomate, mozzarella fior di latte, coppa, burrata, roquette, pistache, tomates cerises, parmesan": "Tomato base, fior di latte mozzarella, coppa, burrata, rocket, pistachio, cherry tomatoes, parmesan",
+    "Chèvre et miel": "Goat's cheese and honey",
+    "Base crème, mozzarella fior di latte, miel, jambon cru italien, chèvre, roquette": "Cream base, fior di latte mozzarella, honey, Italian cured ham, goat's cheese, rocket",
+    "5 fromages": "Five cheeses",
+    "Base crème, mozzarella fior di latte, gorgonzola, scamorza, parmesan, chèvre": "Cream base, fior di latte mozzarella, gorgonzola, scamorza, parmesan, goat's cheese",
+    "Saumon": "Salmon",
+    "Base crème, mozzarella fior di latte, saumon frais et fumé, oignons, roquette, parmesan": "Cream base, fior di latte mozzarella, fresh and smoked salmon, onions, rocket, parmesan",
+    "Saint-Jacques": "Scallop",
+    "Base crème, mozzarella fior di latte, crispy bacon, Saint-Jacques, parmesan, persillade": "Cream base, fior di latte mozzarella, crispy bacon, scallops, parmesan, garlic and parsley",
     "Burgers": "Burgers",
     "Menu du midi": "Lunch Menu",
     "Hors week-ends et jours fériés": "Excluding weekends and public holidays",
@@ -731,17 +772,11 @@ const LANGUES = {
     "résultat": "result",
     "résultats": "results",
     "menus exclus, demandez à votre serveur": "set menus excluded, please ask your server",
-    "Aimez vos plats préférés": "Rate your favourite dishes",
-    "Touchez le cœur à côté d'un plat qui vous a plu. Cela nous aide à connaître vos favoris.": "Tap the heart next to a dish you enjoyed. It helps us know your favourites.",
-    "J'aime ce plat": "I like this dish",
     "végé": "vegetarian",
     "suggestion du chef": "chef's suggestion",
     "épuisé": "sold out",
     "nouveau": "new",
     "Servi ce midi": "Served at lunch",
-    "Les plats préférés": "Most-liked dishes",
-    "Aucun cœur pour le moment.": "No hearts yet.",
-    "Comptage en cours…": "Counting…",
     "au total": "in total",
     "aujourd'hui": "today",
     "Compteur indisponible": "Counter unavailable",
@@ -767,6 +802,28 @@ const LANGUES = {
   },
 
   es: {
+    "Margherita": "Margarita",
+    "Base tomate, mozzarella fior di latte": "Base de tomate, mozzarella fior di latte",
+    "Napolitaine": "Napolitana",
+    "Base tomate, mozzarella fior di latte, anchois, origan, câpres": "Base de tomate, mozzarella fior di latte, anchoas, orégano, alcaparras",
+    "Royal": "Royal",
+    "Base tomate, mozzarella fior di latte, jambon rôti aux herbes, œuf, champignons": "Base de tomate, mozzarella fior di latte, jamón asado a las hierbas, huevo, champiñones",
+    "Carbonara": "Carbonara",
+    "Base crème, mozzarella fior di latte, crispy bacon, œuf, parmesan": "Base de nata, mozzarella fior di latte, bacon crujiente, huevo, parmesano",
+    "Vésuvio": "Vesuvio",
+    "Base tomate, mozzarella fior di latte, spianata piccante (chorizo italien), merguez, poivrons, œuf": "Base de tomate, mozzarella fior di latte, spianata piccante (chorizo italiano), merguez, pimientos, huevo",
+    "La Tanière": "La Tanière",
+    "Base tomate, mozzarella fior di latte, tomates cerises, jambon sérail italien, pesto, ricotta, roquette": "Base de tomate, mozzarella fior di latte, tomates cherry, jamón curado italiano, pesto, ricotta, rúcula",
+    "Burrata": "Burrata",
+    "Base tomate, mozzarella fior di latte, coppa, burrata, roquette, pistache, tomates cerises, parmesan": "Base de tomate, mozzarella fior di latte, coppa, burrata, rúcula, pistacho, tomates cherry, parmesano",
+    "Chèvre et miel": "Queso de cabra y miel",
+    "Base crème, mozzarella fior di latte, miel, jambon cru italien, chèvre, roquette": "Base de nata, mozzarella fior di latte, miel, jamón curado italiano, queso de cabra, rúcula",
+    "5 fromages": "Cinco quesos",
+    "Base crème, mozzarella fior di latte, gorgonzola, scamorza, parmesan, chèvre": "Base de nata, mozzarella fior di latte, gorgonzola, scamorza, parmesano, queso de cabra",
+    "Saumon": "Salmón",
+    "Base crème, mozzarella fior di latte, saumon frais et fumé, oignons, roquette, parmesan": "Base de nata, mozzarella fior di latte, salmón fresco y ahumado, cebolla, rúcula, parmesano",
+    "Saint-Jacques": "Vieiras",
+    "Base crème, mozzarella fior di latte, crispy bacon, Saint-Jacques, parmesan, persillade": "Base de nata, mozzarella fior di latte, bacon crujiente, vieiras, parmesano, ajo y perejil",
     "Burgers": "Hamburguesas",
     "Menu du midi": "Menú del mediodía",
     "Hors week-ends et jours fériés": "Excepto fines de semana y festivos",
@@ -1023,17 +1080,11 @@ const LANGUES = {
     "résultat": "resultado",
     "résultats": "resultados",
     "menus exclus, demandez à votre serveur": "menús excluidos, consulte a su camarero",
-    "Aimez vos plats préférés": "Marca tus platos favoritos",
-    "Touchez le cœur à côté d'un plat qui vous a plu. Cela nous aide à connaître vos favoris.": "Toca el corazón junto a un plato que te haya gustado. Nos ayuda a conocer vuestros favoritos.",
-    "J'aime ce plat": "Me gusta este plato",
     "végé": "vegetariano",
     "suggestion du chef": "sugerencia del chef",
     "épuisé": "agotado",
     "nouveau": "nuevo",
     "Servi ce midi": "Servido al mediodía",
-    "Les plats préférés": "Platos más votados",
-    "Aucun cœur pour le moment.": "Todavía no hay votos.",
-    "Comptage en cours…": "Contando…",
     "au total": "en total",
     "aujourd'hui": "hoy",
     "Compteur indisponible": "Contador no disponible",
@@ -1059,6 +1110,28 @@ const LANGUES = {
   },
 
   ja: {
+    "Margherita": "マルゲリータ",
+    "Base tomate, mozzarella fior di latte": "トマトベース、フィオル・ディ・ラッテ",
+    "Napolitaine": "ナポリターナ",
+    "Base tomate, mozzarella fior di latte, anchois, origan, câpres": "トマトベース、フィオル・ディ・ラッテ、アンチョビ、オレガノ、ケッパー",
+    "Royal": "ロイヤル",
+    "Base tomate, mozzarella fior di latte, jambon rôti aux herbes, œuf, champignons": "トマトベース、フィオル・ディ・ラッテ、ハーブローストハム、卵、マッシュルーム",
+    "Carbonara": "カルボナーラ",
+    "Base crème, mozzarella fior di latte, crispy bacon, œuf, parmesan": "クリームベース、フィオル・ディ・ラッテ、カリカリベーコン、卵、パルメザン",
+    "Vésuvio": "ヴェスヴィオ",
+    "Base tomate, mozzarella fior di latte, spianata piccante (chorizo italien), merguez, poivrons, œuf": "トマトベース、フィオル・ディ・ラッテ、スピアナータ・ピカンテ（イタリアの辛口サラミ）、メルゲーズ、パプリカ、卵",
+    "La Tanière": "ラ・タニエール",
+    "Base tomate, mozzarella fior di latte, tomates cerises, jambon sérail italien, pesto, ricotta, roquette": "トマトベース、フィオル・ディ・ラッテ、ミニトマト、イタリア産生ハム、ペースト、リコッタ、ルッコラ",
+    "Burrata": "ブッラータ",
+    "Base tomate, mozzarella fior di latte, coppa, burrata, roquette, pistache, tomates cerises, parmesan": "トマトベース、フィオル・ディ・ラッテ、コッパ、ブッラータ、ルッコラ、ピスタチオ、ミニトマト、パルメザン",
+    "Chèvre et miel": "山羊チーズとはちみつ",
+    "Base crème, mozzarella fior di latte, miel, jambon cru italien, chèvre, roquette": "クリームベース、フィオル・ディ・ラッテ、はちみつ、イタリア産生ハム、山羊チーズ、ルッコラ",
+    "5 fromages": "5種のチーズ",
+    "Base crème, mozzarella fior di latte, gorgonzola, scamorza, parmesan, chèvre": "クリームベース、フィオル・ディ・ラッテ、ゴルゴンゾーラ、スカモルツァ、パルメザン、山羊チーズ",
+    "Saumon": "サーモン",
+    "Base crème, mozzarella fior di latte, saumon frais et fumé, oignons, roquette, parmesan": "クリームベース、フィオル・ディ・ラッテ、生サーモンとスモークサーモン、玉ねぎ、ルッコラ、パルメザン",
+    "Saint-Jacques": "ホタテ",
+    "Base crème, mozzarella fior di latte, crispy bacon, Saint-Jacques, parmesan, persillade": "クリームベース、フィオル・ディ・ラッテ、カリカリベーコン、ホタテ、パルメザン、ガーリックパセリ",
     "Burgers": "ハンバーガー",
     "Menu du midi": "ランチコース",
     "Hors week-ends et jours fériés": "土日・祝日を除く",
@@ -1315,17 +1388,11 @@ const LANGUES = {
     "résultat": "件",
     "résultats": "件",
     "menus exclus, demandez à votre serveur": "コースは対象外です。スタッフにお尋ねください",
-    "Aimez vos plats préférés": "お気に入りの料理に♥を",
-    "Touchez le cœur à côté d'un plat qui vous a plu. Cela nous aide à connaître vos favoris.": "気に入った料理のハートをタップしてください。人気の料理を知る参考になります。",
-    "J'aime ce plat": "この料理が好き",
     "végé": "ベジタリアン",
     "suggestion du chef": "シェフのおすすめ",
     "épuisé": "品切れ",
     "nouveau": "新登場",
     "Servi ce midi": "ランチタイム限定",
-    "Les plats préférés": "人気の料理",
-    "Aucun cœur pour le moment.": "まだ♥がありません。",
-    "Comptage en cours…": "集計中…",
     "au total": "累計",
     "aujourd'hui": "本日",
     "Compteur indisponible": "カウンター利用不可",
@@ -1351,6 +1418,28 @@ const LANGUES = {
   },
 
   zh: {
+    "Margherita": "玛格丽特",
+    "Base tomate, mozzarella fior di latte": "番茄底、水牛马苏里拉",
+    "Napolitaine": "那不勒斯",
+    "Base tomate, mozzarella fior di latte, anchois, origan, câpres": "番茄底、水牛马苏里拉、凤尾鱼、牛至、刺山柑",
+    "Royal": "皇家",
+    "Base tomate, mozzarella fior di latte, jambon rôti aux herbes, œuf, champignons": "番茄底、水牛马苏里拉、香草烤火腿、鸡蛋、蘑菇",
+    "Carbonara": "卡邦尼",
+    "Base crème, mozzarella fior di latte, crispy bacon, œuf, parmesan": "奶油底、水牛马苏里拉、脆培根、鸡蛋、帕玛森",
+    "Vésuvio": "维苏威",
+    "Base tomate, mozzarella fior di latte, spianata piccante (chorizo italien), merguez, poivrons, œuf": "番茄底、水牛马苏里拉、意式辣香肠、梅尔盖兹香肠、彩椒、鸡蛋",
+    "La Tanière": "La Tanière",
+    "Base tomate, mozzarella fior di latte, tomates cerises, jambon sérail italien, pesto, ricotta, roquette": "番茄底、水牛马苏里拉、樱桃番茄、意式生火腿、青酱、乳清奶酪、芝麻菜",
+    "Burrata": "布拉塔",
+    "Base tomate, mozzarella fior di latte, coppa, burrata, roquette, pistache, tomates cerises, parmesan": "番茄底、水牛马苏里拉、科帕火腿、布拉塔、芝麻菜、开心果、樱桃番茄、帕玛森",
+    "Chèvre et miel": "山羊奶酪蜂蜜",
+    "Base crème, mozzarella fior di latte, miel, jambon cru italien, chèvre, roquette": "奶油底、水牛马苏里拉、蜂蜜、意式生火腿、山羊奶酪、芝麻菜",
+    "5 fromages": "五重芝士",
+    "Base crème, mozzarella fior di latte, gorgonzola, scamorza, parmesan, chèvre": "奶油底、水牛马苏里拉、戈贡佐拉、斯卡莫扎、帕玛森、山羊奶酪",
+    "Saumon": "三文鱼",
+    "Base crème, mozzarella fior di latte, saumon frais et fumé, oignons, roquette, parmesan": "奶油底、水牛马苏里拉、鲜三文鱼与烟熏三文鱼、洋葱、芝麻菜、帕玛森",
+    "Saint-Jacques": "扇贝",
+    "Base crème, mozzarella fior di latte, crispy bacon, Saint-Jacques, parmesan, persillade": "奶油底、水牛马苏里拉、脆培根、扇贝、帕玛森、蒜香欧芹",
     "Burgers": "汉堡",
     "Menu du midi": "午市套餐",
     "Hors week-ends et jours fériés": "周末及节假日除外",
@@ -1607,17 +1696,11 @@ const LANGUES = {
     "résultat": "项结果",
     "résultats": "项结果",
     "menus exclus, demandez à votre serveur": "套餐不在此列，请咨询服务员",
-    "Aimez vos plats préférés": "为喜爱的菜品点赞",
-    "Touchez le cœur à côté d'un plat qui vous a plu. Cela nous aide à connaître vos favoris.": "轻触喜爱菜品旁的爱心，帮助我们了解客人的偏好。",
-    "J'aime ce plat": "喜欢这道菜",
     "végé": "素食",
     "suggestion du chef": "主厨推荐",
     "épuisé": "售罄",
     "nouveau": "新品",
     "Servi ce midi": "午市供应",
-    "Les plats préférés": "最受欢迎菜品",
-    "Aucun cœur pour le moment.": "暂无点赞。",
-    "Comptage en cours…": "统计中…",
     "au total": "总计",
     "aujourd'hui": "今日",
     "Compteur indisponible": "计数器不可用",
@@ -1645,7 +1728,7 @@ const LANGUES = {
 
 /* Ordre d'affichage des sections. Pour déplacer un bloc,
    il suffit de déplacer son identifiant dans cette liste. */
-const ORDRE = ["entrees", "plats", "burgers", "salades", "desserts",
+const ORDRE = ["entrees", "plats", "pizzas", "burgers", "salades", "desserts",
                "menu-taniere", "menu-midi", "menu-enfant", "boissons"];
 </script>
 
@@ -1856,7 +1939,6 @@ body::before{
 
 /* Sur grand écran, tout tient sur deux lignes : plus rien à faire défiler */
 @media (min-width:760px){
-  .section{scroll-margin-top:9.5rem}
   .nav ul{flex-wrap:wrap;justify-content:center;overflow:visible}
   .nav::before,.nav::after{display:none}
 }
@@ -1869,7 +1951,8 @@ body::before{
 .nav a[aria-current="true"]{color:var(--ecorce);background:var(--laiton)}
 
 /* ─── Sections ─── */
-.section{padding-top:3.1rem;scroll-margin-top:7.4rem}
+.section{padding-top:3.1rem}
+.section-titre{scroll-margin-top:var(--barre,7.5rem)}
 .section-titre{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.7rem}
 .section-titre h2{
   font-family:var(--titre);font-style:italic;font-weight:300;
@@ -2049,68 +2132,6 @@ body::before{
 .ardoise-prix{color:var(--laiton);font-weight:500;letter-spacing:.04em}
 .ardoise .sep{color:var(--trait)}
 
-/* ─── Invitation à aimer ─── */
-.invitation{
-  display:flex;align-items:center;gap:.8rem;
-  margin:-.5rem 0 1.6rem;padding:.85rem 1rem;
-  background:rgba(192,71,62,.07);
-  border:1px solid rgba(192,71,62,.28);border-radius:999px
-}
-.invitation svg{
-  flex:none;width:22px;height:22px;
-  fill:#C0473E;stroke:#C0473E;stroke-width:1.5;stroke-linejoin:round
-}
-.invitation-titre{font-family:var(--titre);font-size:1rem;color:var(--os);line-height:1.2}
-.invitation-texte{font-size:.78rem;color:var(--fumee);line-height:1.45;margin-top:.15rem}
-@media (max-width:480px){
-  .invitation{border-radius:4px;padding:.8rem .9rem}
-}
-
-/* ─── Cœurs ─── */
-.coeur{
-  flex:none;margin-left:.35rem;padding:.35rem;
-  background:none;border:none;cursor:pointer;line-height:0;
-  opacity:.55;transition:opacity .2s,transform .2s;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation
-}
-.coeur svg{width:19px;height:19px;fill:none;stroke:var(--fumee);stroke-width:1.8;stroke-linejoin:round}
-.coeur:hover{opacity:.9;transform:scale(1.12)}
-
-/* Sur écran tactile : pas de survol possible, donc plus visible et plus grand
-   pour rester facile à toucher. */
-@media (hover:none){
-  .coeur{opacity:.75;padding:.45rem;margin-left:.15rem}
-  .coeur svg{width:21px;height:21px;stroke:rgba(192,71,62,.85)}
-}
-.coeur[aria-pressed="true"]{opacity:1}
-.coeur[aria-pressed="true"] svg{fill:#C0473E;stroke:#C0473E}
-.coeur.bat{animation:bat .45s ease}
-@keyframes bat{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.92)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){ .coeur.bat{animation:none} }
-
-/* ─── Classement (panneau de l'ours) ─── */
-.classement{
-  margin:1.1rem auto 0;max-width:26rem;padding:1rem 1.1rem;
-  background:var(--terrier);border:1px solid rgba(217,164,65,.2);border-radius:4px;
-  text-align:left
-}
-.classement h3{
-  font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--laiton);font-weight:700;margin-bottom:.7rem;text-align:center
-}
-.classement ol{list-style:none;counter-reset:rang}
-.classement li{
-  counter-increment:rang;display:flex;align-items:baseline;gap:.55rem;
-  padding:.32rem 0;font-size:.85rem;color:var(--os)
-}
-.classement li::before{
-  content:counter(rang);flex:none;width:1.2rem;
-  font-variant-numeric:tabular-nums;color:var(--fumee);font-size:.75rem
-}
-.classement .nom{flex:1;min-width:0}
-.classement .score{flex:none;color:var(--laiton);font-variant-numeric:tabular-nums;font-weight:500}
-.classement .vide{font-size:.83rem;color:var(--fumee);text-align:center}
-
 /* ─── Sous-groupes ─── */
 .groupe{margin-top:2.1rem}
 .groupe:first-of-type{margin-top:.2rem}
@@ -2178,10 +2199,10 @@ a:focus-visible{outline:2px solid var(--laiton);outline-offset:3px}
    et l'italique n'existe pas dans ces écritures. */
 .cjk-ja body,.cjk-ja .plat-nom,.cjk-ja .enseigne,.cjk-ja .section-titre h2,
 .cjk-ja .bloc li,.cjk-ja .ardoise-plat,.cjk-ja .groupe h3,.cjk-ja .tarif .prix,
-.cjk-ja .invitation-titre,.cjk-ja .vignette figcaption{font-family:"Noto Sans JP",var(--texte)}
+.cjk-ja .vignette figcaption{font-family:"Noto Sans JP",var(--texte)}
 .cjk-zh body,.cjk-zh .plat-nom,.cjk-zh .enseigne,.cjk-zh .section-titre h2,
 .cjk-zh .bloc li,.cjk-zh .ardoise-plat,.cjk-zh .groupe h3,.cjk-zh .tarif .prix,
-.cjk-zh .invitation-titre,.cjk-zh .vignette figcaption{font-family:"Noto Sans SC",var(--texte)}
+.cjk-zh .vignette figcaption{font-family:"Noto Sans SC",var(--texte)}
 .cjk .section-titre h2,.cjk .groupe h3,.cjk .ardoise-plat,.cjk .vignette figcaption{font-style:normal}
 .cjk .plat-nom,.cjk .bloc li{font-size:1.02rem;line-height:1.5}
 
@@ -2197,7 +2218,7 @@ a:focus-visible{outline:2px solid var(--laiton);outline-offset:3px}
 /* ─── Impression : bascule en version papier ─── */
 @media print{
   body{background:#fff;color:#111}
-  body::before,.barre,.vignette,.arbre,.scene,.resultat,.coeur,.classement,.invitation{display:none}
+  body::before,.barre,.vignette,.arbre,.scene,.resultat{display:none}
   .ardoise,.annonce{break-inside:avoid}
   .annonce,.banderole{background:none;color:#B4392F;box-shadow:none;animation:none;border:1px solid #B4392F}
   .chapeau{padding:0 0 .8rem}
@@ -2269,7 +2290,6 @@ a:focus-visible{outline:2px solid var(--laiton);outline-offset:3px}
     <div class="infos" id="infos"></div>
     <p class="mention" id="mention"></p>
     <p class="compteur" id="compteur" hidden></p>
-    <div class="classement" id="classement" hidden></div>
     <button class="jeton" id="jeton" type="button" aria-label="La Tanière"></button>
   </footer>
 </div>
@@ -2363,16 +2383,6 @@ function rendrePlat(p) {
   const ligne = e("div", "ligne");
   ligne.append(e("h3", "plat-nom", T(p.nom)), e("span", "pointille"));
   if (p.prix) ligne.append(e("span", "plat-prix", p.prix + " €"));
-
-  const coeur = e("button", "coeur");
-  coeur.type = "button";
-  coeur.dataset.plat = p.nom;
-  coeur.title = T("J'aime ce plat");
-  coeur.setAttribute("aria-label", "J'aime : " + p.nom);
-  coeur.setAttribute("aria-pressed", "false");
-  coeur.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-    '<path d="M12 20.5 4.2 12.9a4.6 4.6 0 0 1 0-6.6 4.8 4.8 0 0 1 6.7 0l1.1 1.1 1.1-1.1a4.8 4.8 0 0 1 6.7 0 4.6 4.6 0 0 1 0 6.6Z"/></svg>';
-  ligne.append(coeur);
 
   el.append(ligne);
 
@@ -2581,22 +2591,6 @@ if (ANNONCE.texte) {
   document.addEventListener("visibilitychange", verifier);
 })();
 
-/* Invitation à aimer les plats */
-if (INVITATION.section) {
-  const cible = document.getElementById(INVITATION.section);
-  if (cible) {
-    const mot = e("div", "invitation");
-    mot.innerHTML =
-      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-      '<path d="M12 20.5 4.2 12.9a4.6 4.6 0 0 1 0-6.6 4.8 4.8 0 0 1 6.7 0l1.1 1.1 1.1-1.1a4.8 4.8 0 0 1 6.7 0 4.6 4.6 0 0 1 0 6.6Z"/></svg>';
-    const bloc = e("div");
-    bloc.append(e("p", "invitation-titre", T(INVITATION.titre)),
-                e("p", "invitation-texte", T(INVITATION.texte)));
-    mot.append(bloc);
-    cible.querySelector(".section-titre").after(mot);
-  }
-}
-
 /* Photos de plats */
 PHOTOS_PLATS.forEach(bloc => {
   const cible = document.getElementById(bloc.section);
@@ -2609,7 +2603,6 @@ PHOTOS_PLATS.forEach(bloc => {
       const img = e("img");
       img.src = IMAGES[p.cle];
       img.alt = T(p.legende);
-      img.loading = "lazy";
       fig.append(img);
       if (p.legende) fig.append(e("figcaption", null, T(p.legende)));
       galerie.append(fig);
@@ -2626,7 +2619,6 @@ if (VIGNETTE.apres && IMAGES.salle) {
     const img = e("img");
     img.src = IMAGES.salle;
     img.alt = "La salle du restaurant " + RESTO.nom;
-    img.loading = "lazy";
     fig.append(img);
     if (VIGNETTE.legende) fig.append(e("figcaption", null, T(VIGNETTE.legende)));
     cible.append(fig);
@@ -2802,86 +2794,6 @@ function afficher(texte) {
   ligneCompteur.hidden = false;
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   Cœurs : les clients aiment un plat, le patron voit le classement
-   ------------------------------------------------------------------
-   Un compteur par plat, sur le même service que le compteur de visites.
-   Les scores ne sont jamais montrés aux clients : ils n'apparaissent
-   que dans le panneau de l'ours.
-   ══════════════════════════════════════════════════════════════════ */
-const CLE_AIMES = "taniere-aimes";
-const panneau = document.getElementById("classement");
-
-function cleDuPlat(nom) {
-  return RESTO.compteur + "_j_" + normaliser(nom)
-    .replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
-}
-
-function mesAimes() {
-  try { return new Set(JSON.parse(localStorage.getItem(CLE_AIMES) || "[]")); }
-  catch (err) { return new Set(); }
-}
-function noterAimes(ens) {
-  try { localStorage.setItem(CLE_AIMES, JSON.stringify([...ens])); } catch (err) {}
-}
-
-const aimes = mesAimes();
-
-document.querySelectorAll(".coeur").forEach(btn => {
-  const nom = btn.dataset.plat;
-  if (aimes.has(nom)) btn.setAttribute("aria-pressed", "true");
-
-  btn.addEventListener("click", async () => {
-    const deja = aimes.has(nom);
-    const cle = cleDuPlat(nom);
-
-    /* On bascule tout de suite : l'affichage ne doit pas attendre le réseau */
-    if (deja) { aimes.delete(nom); btn.setAttribute("aria-pressed", "false"); }
-    else {
-      aimes.add(nom);
-      btn.setAttribute("aria-pressed", "true");
-      btn.classList.remove("bat"); void btn.offsetWidth; btn.classList.add("bat");
-    }
-    noterAimes(aimes);
-
-    if (deja) {
-      const n = await appel("get/" + cle);
-      if (estNombre(n)) await appel("set/" + cle + "?value=" + Math.max(0, n - 1));
-    } else {
-      await appel("hit/" + cle);
-    }
-  });
-});
-
-/* Récupère tous les scores, par petits paquets pour ne pas saturer le service */
-async function classement() {
-  const noms = [...new Set([...document.querySelectorAll(".coeur")].map(b => b.dataset.plat))];
-  const scores = [];
-  for (let i = 0; i < noms.length; i += 6) {
-    const lot = noms.slice(i, i + 6);
-    const res = await Promise.all(lot.map(n => appel("get/" + cleDuPlat(n))));
-    lot.forEach((n, j) => { if (estNombre(res[j]) && res[j] > 0) scores.push([n, res[j]]); });
-  }
-  return scores.sort((a, b) => b[1] - a[1]);
-}
-
-function afficherClassement(scores) {
-  panneau.innerHTML = "";
-  panneau.append(e("h3", null, T("Les plats préférés")));
-  if (!scores.length) {
-    panneau.append(e("p", "vide", T("Aucun cœur pour le moment.")));
-  } else {
-    const ol = e("ol");
-    scores.slice(0, 12).forEach(([nom, n]) => {
-      const li = e("li");
-      li.append(e("span", "nom", T(nom)), e("span", "score", n + " ♥"));
-      ol.append(li);
-    });
-    panneau.append(ol);
-  }
-  panneau.hidden = false;
-}
-
 let appuiLong = null;
 
 jeton.addEventListener("pointerdown", () => {
@@ -2899,7 +2811,7 @@ jeton.addEventListener("pointerdown", () => {
 
 jeton.addEventListener("click", async () => {
   if (appuiLong === null) { appuiLong = 0; return; }   // l'appui long vient d'agir
-  if (!ligneCompteur.hidden) { ligneCompteur.hidden = true; panneau.hidden = true; return; }
+  if (!ligneCompteur.hidden) { ligneCompteur.hidden = true; return; }
 
   afficher("…");
 
@@ -2927,11 +2839,6 @@ jeton.addEventListener("click", async () => {
     ? " &nbsp;·&nbsp; <b>" + visitesJour.toLocaleString("fr-FR") + "</b>&nbsp;" + T("aujourd'hui")
     : "";
   afficher("<b>" + visites.toLocaleString("fr-FR") + "</b>&nbsp;" + T("au total") + jour);
-
-  panneau.innerHTML = "";
-  panneau.append(e("h3", null, T("Les plats préférés")), e("p", "vide", T("Comptage en cours…")));
-  panneau.hidden = false;
-  afficherClassement(await classement());
 });
 
 /* Statistiques Cloudflare (chargées seulement si un jeton est renseigné) */
@@ -3169,18 +3076,72 @@ nav.addEventListener("wheel", ev => {
 }, { passive: false });
 
 const liens = [...nav.querySelectorAll("a")];
+/* ══════════════════════════════════════════════════════════════════
+   Navigation entre les sections
+   ------------------------------------------------------------------
+   Un appui sur « Pizzas » doit amener pile sur le titre Pizzas, avec
+   la première pizza juste en dessous. On calcule donc la position à
+   la main, en retranchant la hauteur réelle de la barre collante.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Hauteur de la barre : elle change avec la langue, la largeur
+   de l'écran et l'ouverture des filtres. On la remesure à chaque fois. */
+const barreCollante = document.querySelector(".barre");
+function hauteurBarre() {
+  const r = barreCollante.getBoundingClientRect().height || 0;
+  document.documentElement.style.setProperty("--barre", (r + 14) + "px");
+  return r;
+}
+hauteurBarre();
+window.addEventListener("resize", hauteurBarre);
+if (window.ResizeObserver) new ResizeObserver(hauteurBarre).observe(barreCollante);
+
+/* Fait glisser le menu pour montrer le lien, sans toucher au défilement
+   vertical de la page — ce que scrollIntoView ferait au passage. */
+function centrerLien(a) {
+  const reste = nav.scrollWidth - nav.clientWidth;
+  if (reste <= 0) return;
+  const cible = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+  nav.scrollTo({ left: Math.max(0, Math.min(cible, reste)), behavior: "smooth" });
+}
+
+function marquerActif(a) {
+  liens.forEach(x => x.setAttribute("aria-current", x === a ? "true" : "false"));
+}
+
+/* Pendant un défilement déclenché par le menu, l'observateur se tait :
+   sinon il repasserait l'actif sur chaque section traversée. */
+let verrou = 0;
+
+liens.forEach(a => {
+  a.addEventListener("click", ev => {
+    const section = document.getElementById(a.getAttribute("href").slice(1));
+    if (!section) return;
+    ev.preventDefault();
+
+    /* On vise le titre de la section, pas son tout début : les photos
+       de plats se trouvent au-dessus et décaleraient l'arrivée. */
+    const repere = section.querySelector(".section-titre") || section;
+    const y = repere.getBoundingClientRect().top + window.scrollY - hauteurBarre() - 14;
+
+    verrou = Date.now() + 900;
+    marquerActif(a);
+    centrerLien(a);
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  });
+});
+
+/* Surlignage du menu au fil du défilement libre */
 const actif = new IntersectionObserver(es => {
+  if (Date.now() < verrou) return;
   es.forEach(x => {
     if (!x.isIntersecting) return;
-    liens.forEach(a => {
-      const actif = a.getAttribute("href") === "#" + x.target.id;
-      a.setAttribute("aria-current", actif ? "true" : "false");
-      if (actif && nav.scrollWidth > nav.clientWidth) {
-        a.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-      }
-    });
+    const a = liens.find(l => l.getAttribute("href") === "#" + x.target.id);
+    if (!a) return;
+    marquerActif(a);
+    centrerLien(a);
   });
-}, { rootMargin: "-20% 0px -70% 0px" });
+}, { rootMargin: "-25% 0px -65% 0px" });
 document.querySelectorAll(".section").forEach(s => actif.observe(s));
 </script>
 </body>
